@@ -1,0 +1,109 @@
+/* ===== EMERGENCY BANNER STYLES ===== */
+
+.emergency-overlay {
+  position: fixed;
+  inset: 0;
+  background: hsla(0, 50%, 5%, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: var(--z-emergency);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.emergency-banner {
+  background: var(--color-emergency-bg);
+  border: 2px solid var(--color-emergency);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 60px hsla(0, 84%, 55%, 0.4), var(--shadow-lg);
+  animation: emergencyPulse 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Icon */
+.emergency-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.emergency-icon-ring {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: hsla(0, 84%, 55%, 0.2);
+  animation: voicePulse 1.5s ease-out infinite;
+}
+
+.emergency-icon {
+  font-size: 2.8rem;
+  position: relative;
+  z-index: 1;
+  animation: float 1.5s ease-in-out infinite;
+}
+
+/* Content */
+.emergency-content {
+  margin-bottom: 28px;
+}
+
+.emergency-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-emergency);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.emergency-message {
+  font-size: 1rem;
+  color: hsl(0, 84%, 85%);
+  margin-bottom: 8px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.emergency-sub {
+  font-size: 0.88rem;
+  color: hsl(0, 40%, 70%);
+  line-height: 1.5;
+}
+
+/* Actions */
+.emergency-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emergency-call-btn {
+  font-size: 1rem;
+  padding: 16px 32px;
+  border-radius: var(--radius-lg);
+  letter-spacing: 0.02em;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px hsla(0, 84%, 55%, 0.4); }
+  50%       { box-shadow: 0 0 40px hsla(0, 84%, 55%, 0.7); }
+}
+
+.emergency-dismiss-btn {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .emergency-banner { padding: 28px 20px; }
+  .emergency-title  { font-size: 1.5rem; }
+}
